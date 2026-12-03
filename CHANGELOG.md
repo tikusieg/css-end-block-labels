@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Prepare a new release to retry Marketplace publishing; extension behavior is unchanged.
+
 ## 0.1.2
 
 - Synchronize package metadata with the release version.

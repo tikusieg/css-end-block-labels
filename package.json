@@ -2,7 +2,7 @@
   "name": "css-end-block-labels",
   "displayName": "CSS End Block Labels",
   "description": "Display selectors beside closing CSS, SCSS and Less braces without changing your source.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "publisher": "tikusieg",
   "license": "MIT",
   "engines": {
