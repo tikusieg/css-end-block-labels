@@ -1,0 +1,10 @@
+.vscode/**
+.github/**
+src/**
+test/**
+node_modules/**
+out/**
+build.mjs
+tsconfig.json
+.gitignore
+package-lock.json

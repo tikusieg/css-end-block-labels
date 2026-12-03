@@ -1,0 +1,16 @@
+{
+  "color.description": "Color of closing block labels.",
+  "settings.enabled": "Enable end block labels.",
+  "settings.languages": "Language IDs to decorate (CSS, SCSS and Less only).",
+  "settings.selectorMode": "Resolve parent selectors or display local selectors.",
+  "settings.minLines": "Minimum block lines, including both braces.",
+  "settings.minDepth": "Minimum nesting depth; top level is zero.",
+  "settings.showAtRules": "Display labels for at-rule blocks.",
+  "settings.showSingleLine": "Display single-line blocks regardless of minLines.",
+  "settings.labelPrefix": "Text before each label.",
+  "settings.labelSuffix": "Text after each label.",
+  "settings.labelMargin": "CSS length between brace and label.",
+  "settings.opacity": "Label opacity from zero to one.",
+  "settings.maxLabelLength": "Maximum label characters including prefix and suffix; zero means unlimited.",
+  "settings.debounceDelay": "Delay before reparsing after editing, in milliseconds."
+}

@@ -1,0 +1,16 @@
+{
+  "color.description": "閉じ括弧のラベルの色。",
+  "settings.enabled": "閉じ括弧のラベルを有効にします。",
+  "settings.languages": "表示対象の言語ID（CSS・SCSS・Lessのみ）。",
+  "settings.selectorMode": "親セレクタを展開するか、元のセレクタを表示します。",
+  "settings.minLines": "両端の括弧を含む最小ブロック行数。",
+  "settings.minDepth": "最小ネスト階層。最上位は0です。",
+  "settings.showAtRules": "At-ruleのブロックにラベルを表示します。",
+  "settings.showSingleLine": "minLinesにかかわらず1行ブロックを表示します。",
+  "settings.labelPrefix": "ラベルの接頭辞。",
+  "settings.labelSuffix": "ラベルの接尾辞。",
+  "settings.labelMargin": "括弧とラベルの余白（CSSの長さ）。",
+  "settings.opacity": "ラベルの不透明度（0〜1）。",
+  "settings.maxLabelLength": "接頭辞・接尾辞を含む最大文字数。0は無制限。",
+  "settings.debounceDelay": "編集後の再解析までの待機時間（ミリ秒）。"
+}

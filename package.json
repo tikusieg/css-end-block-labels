@@ -1,0 +1,181 @@
+{
+  "name": "css-end-block-labels",
+  "displayName": "CSS End Block Labels",
+  "description": "Display selectors beside closing CSS, SCSS and Less braces without changing your source.",
+  "version": "0.1.0",
+  "publisher": "local-development",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "test": "node --import tsx --test test/*.test.ts",
+    "vscode:prepublish": "npm run check && npm run build",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "dependencies": {
+    "postcss": "^8.5.34",
+    "postcss-less": "^8.1.0",
+    "postcss-safe-parser": "^7.1.0",
+    "postcss-scss": "^4.0.9",
+    "postcss-selector-parser": "^7.2.1"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "cssEndBlockLabels.enable",
+        "title": "CSS End Block Labels: Enable"
+      },
+      {
+        "command": "cssEndBlockLabels.disable",
+        "title": "CSS End Block Labels: Disable"
+      },
+      {
+        "command": "cssEndBlockLabels.toggle",
+        "title": "CSS End Block Labels: Toggle"
+      },
+      {
+        "command": "cssEndBlockLabels.refresh",
+        "title": "CSS End Block Labels: Refresh"
+      }
+    ],
+    "colors": [
+      {
+        "id": "cssEndBlockLabels.labelColor",
+        "description": "%color.description%",
+        "defaults": {
+          "dark": "editorCodeLens.foreground",
+          "light": "editorCodeLens.foreground",
+          "highContrast": "editorCodeLens.foreground",
+          "highContrastLight": "editorCodeLens.foreground"
+        }
+      }
+    ],
+    "configuration": {
+      "title": "CSS End Block Labels",
+      "properties": {
+        "cssEndBlockLabels.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "%settings.enabled%",
+          "scope": "resource"
+        },
+        "cssEndBlockLabels.languages": {
+          "type": "array",
+          "default": [
+            "css",
+            "scss",
+            "less"
+          ],
+          "description": "%settings.languages%",
+          "scope": "resource",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cssEndBlockLabels.selectorMode": {
+          "type": "string",
+          "default": "local",
+          "description": "%settings.selectorMode%",
+          "scope": "resource",
+          "enum": [
+            "resolved",
+            "local"
+          ]
+        },
+        "cssEndBlockLabels.minLines": {
+          "type": "integer",
+          "default": 3,
+          "description": "%settings.minLines%",
+          "scope": "resource",
+          "minimum": 1
+        },
+        "cssEndBlockLabels.minDepth": {
+          "type": "integer",
+          "default": 0,
+          "description": "%settings.minDepth%",
+          "scope": "resource",
+          "minimum": 0
+        },
+        "cssEndBlockLabels.showAtRules": {
+          "type": "boolean",
+          "default": true,
+          "description": "%settings.showAtRules%",
+          "scope": "resource"
+        },
+        "cssEndBlockLabels.showSingleLine": {
+          "type": "boolean",
+          "default": false,
+          "description": "%settings.showSingleLine%",
+          "scope": "resource"
+        },
+        "cssEndBlockLabels.labelPrefix": {
+          "type": "string",
+          "default": "",
+          "description": "%settings.labelPrefix%",
+          "scope": "resource"
+        },
+        "cssEndBlockLabels.labelSuffix": {
+          "type": "string",
+          "default": "",
+          "description": "%settings.labelSuffix%",
+          "scope": "resource"
+        },
+        "cssEndBlockLabels.labelMargin": {
+          "type": "string",
+          "default": "1em",
+          "description": "%settings.labelMargin%",
+          "scope": "resource"
+        },
+        "cssEndBlockLabels.opacity": {
+          "type": "number",
+          "default": 1,
+          "description": "%settings.opacity%",
+          "scope": "resource",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "cssEndBlockLabels.maxLabelLength": {
+          "type": "integer",
+          "default": 120,
+          "description": "%settings.maxLabelLength%",
+          "scope": "resource",
+          "minimum": 0
+        },
+        "cssEndBlockLabels.debounceDelay": {
+          "type": "integer",
+          "default": 150,
+          "description": "%settings.debounceDelay%",
+          "scope": "resource",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/postcss-safe-parser": "^5.0.4",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tikusieg/css-end-block-labels.git"
+  },
+  "overrides": {
+    "minimatch": "^11.0.8"
+  }
+}
