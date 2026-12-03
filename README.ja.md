@@ -59,4 +59,19 @@ code --install-extension css-end-block-labels-0.1.0.vsix
 
 テスト範囲と手動確認項目は[英語README](README.md#validation)に記載しています。VS Code実画面の表示・画面分割・Undoの確認は手動確認項目です。
 
-公開前に `package.json` の仮publisher `local-development` を自身の登録IDへ変更し、MITライセンスの権利者名を確認してください。Marketplaceへの自動公開は設定していません。
+## Marketplaceへの公開
+
+publisher IDは `tikusieg` です。初回公開前にMITライセンスの権利者名を確認してください。
+
+Marketplaceのpublisher管理画面でTrusted Publishingを設定します。ownerは `tikusieg`、repositoryは `css-end-block-labels`、workflowは `ci.yml`、environmentは空欄です。認証にはOIDCを使用し、PATのSecret登録は不要です。
+
+`v*` タグをpushすると、`ci.yml` のテスト・ビルド成功後に自動公開します。タグと `package.json` のバージョンは完全一致が必要です（例: `v0.1.0` と `0.1.0`）。ブランチのpush、PR、手動実行では検証とVSIX作成のみ行います。
+
+変更をコミット・pushした後、初回は次を実行します。
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+次回以降は変更をコミットした状態で `npm version patch`、`git push origin HEAD --follow-tags` を実行します。公開前にCHANGELOGも更新してください。同じバージョンの再公開はできないため、リリースごとに新しいバージョンを使用します。

@@ -34,7 +34,22 @@ npm run package
 code --install-extension css-end-block-labels-0.1.0.vsix
 ```
 
-The publisher ID is currently `local-development`. Before Marketplace publishing, set your registered publisher in `package.json` and confirm license ownership. No automated Marketplace publishing is configured.
+The publisher ID is `tikusieg`. Confirm license ownership before the first release.
+
+## Marketplace releases
+
+The `ci.yml` workflow publishes `v*` tag pushes after validation succeeds. The tag must match the package version exactly (for example, `v0.1.0` for version `0.1.0`). Branch pushes, pull requests and manual workflow runs only validate and package.
+
+Before the first release, configure Trusted Publishing in the Marketplace publisher management page: owner `tikusieg`, repository `css-end-block-labels`, workflow `ci.yml`, and no environment. Publishing uses OIDC; no PAT secret is needed.
+
+Commit and push the release changes, then push the first tag:
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+For subsequent releases, start with committed changes and run `npm version patch`, then `git push origin HEAD --follow-tags`. Update the changelog before releasing. Every release requires a new version number.
 
 ## Features
 

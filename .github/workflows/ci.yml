@@ -1,4 +1,4 @@
-name: Validate and package
+name: Validate, package and publish
 on:
   push:
     branches: [main]
@@ -24,3 +24,30 @@ jobs:
         with:
           name: css-end-block-labels-vsix
           path: '*.vsix'
+  publish:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check release metadata
+        run: |
+          node <<'NODE'
+          const { version, publisher } = require('./package.json');
+          if (process.env.GITHUB_REF_NAME !== `v${version}`) {
+            throw new Error('Release tag must match package.json version');
+          }
+          if (!publisher || publisher === 'local-development') {
+            throw new Error('Set a Marketplace publisher ID in package.json');
+          }
+          NODE
+      - run: npm ci
+      - name: Publish to Visual Studio Marketplace
+        run: npx vsce publish --oidc
