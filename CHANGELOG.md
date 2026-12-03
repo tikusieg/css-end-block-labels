@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Synchronize package metadata with the release version.
+- Include actual and expected release tags in CI validation errors.
+
 ## 0.1.0
 
 - Default to local selectors without the parent selector chain.

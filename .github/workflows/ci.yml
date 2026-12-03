@@ -42,7 +42,7 @@ jobs:
           node <<'NODE'
           const { version, publisher } = require('./package.json');
           if (process.env.GITHUB_REF_NAME !== `v${version}`) {
-            throw new Error('Release tag must match package.json version');
+            throw new Error(`Release tag ${process.env.GITHUB_REF_NAME} must match package.json version: expected v${version}`);
           }
           if (!publisher || publisher === 'local-development') {
             throw new Error('Set a Marketplace publisher ID in package.json');
