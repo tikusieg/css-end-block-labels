@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+
+- Increase the default edit debounce from 150ms to 500ms, following HTML End Tag Labels.
+
 ## 0.1.4
 
 - Keep labels visible while typing and replace them after the debounced parse to avoid flickering.

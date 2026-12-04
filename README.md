@@ -79,7 +79,7 @@ All keys below have the `cssEndBlockLabels.` prefix. Settings support language a
 | `labelMargin` | `"1em"` | CSS length between brace and label |
 | `opacity` | `1` | Label opacity (0–1) |
 | `maxLabelLength` | `120` | Limit including prefix/suffix and ellipsis; 0 is unlimited |
-| `debounceDelay` | `150` | Edit debounce in milliseconds |
+| `debounceDelay` | `500` | Edit debounce in milliseconds |
 
 Color uses `cssEndBlockLabels.labelColor` in `workbench.colorCustomizations`. For One Dark Pro:
 

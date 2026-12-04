@@ -9,6 +9,6 @@ export function readSettings(document: vscode.TextDocument): LabelSettings {
     showSingleLine: c.get('showSingleLine', false), labelPrefix: c.get('labelPrefix', ''),
     labelSuffix: c.get('labelSuffix', ''), labelMargin: c.get('labelMargin', '1em'),
     opacity: c.get('opacity', 1), maxLabelLength: c.get('maxLabelLength', 120),
-    debounceDelay: c.get('debounceDelay', 150)
+    debounceDelay: c.get('debounceDelay', 500)
   };
 }

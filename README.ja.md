@@ -39,7 +39,7 @@ code --install-extension css-end-block-labels-0.1.0.vsix
 | `labelMargin` | `"1em"` | 括弧からの余白 |
 | `opacity` | `1` | 不透明度（0〜1） |
 | `maxLabelLength` | `120` | 接頭辞・接尾辞・省略記号を含む最大文字数。0は無制限 |
-| `debounceDelay` | `150` | 編集後の更新待機時間（ms） |
+| `debounceDelay` | `500` | 編集後の更新待機時間（ms） |
 
 色は `workbench.colorCustomizations` の `cssEndBlockLabels.labelColor` で指定できます。One Dark Proの推奨値は `#545b69` です。
 
