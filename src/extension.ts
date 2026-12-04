@@ -47,13 +47,8 @@ export function activate(context: vscode.ExtensionContext): void {
       if (!config.languages.includes(event.document.languageId)) return;
       const previous = timers.get(uri);
       if (previous) clearTimeout(previous);
-      // Remove stale attachments immediately; parsing remains debounced.
-      for (const editor of vscode.window.visibleTextEditors) {
-        if (editor.document === event.document) {
-          const decoration = decorations.get(editor);
-          if (decoration) editor.setDecorations(decoration.type, []);
-        }
-      }
+      // Keep existing attachments while typing. VS Code tracks their ranges;
+      // replace them together after the debounced parse instead of clearing first.
       timers.set(uri, setTimeout(() => {
         timers.delete(uri);
         for (const editor of vscode.window.visibleTextEditors) if (editor.document === event.document) update(editor);

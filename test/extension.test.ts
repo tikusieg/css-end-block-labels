@@ -17,7 +17,7 @@ test('editor lifecycle: split editors, commands, config, debounce and disposal',
     getText: () => { reads++; return source; },
     positionAt: (offset: number) => ({offset})
   };
-  const editor = () => ({ document, options: [] as any[], setDecorations(_type: unknown, options: any[]) { this.options = options; } });
+  const editor = () => ({ document, options: [] as any[], updates: 0, setDecorations(_type: unknown, options: any[]) { this.updates++; this.options = options; } });
   const first = editor(), second = editor();
   function event(name: string) {
     return (callback: (...args: any[]) => void) => {
@@ -61,12 +61,19 @@ test('editor lifecycle: split editors, commands, config, debounce and disposal',
     assert.equal(types[0].disposed, true); assert.equal(types[1].disposed, false);
     commands.get('cssEndBlockLabels.enable')!();
     commands.get('cssEndBlockLabels.refresh')!(); assert.equal(reads, 2);
+    const firstOptions = first.options, secondOptions = second.options;
+    const firstUpdates = first.updates, secondUpdates = second.updates;
     source = '.b {\n color: blue;\n}'; document.version++;
     listeners.get('edit')!({document}); listeners.get('edit')!({document});
-    assert.equal(first.options.length, 0, 'stale labels disappear before parsing');
+    assert.strictEqual(first.options, firstOptions, 'labels remain visible while typing');
+    assert.strictEqual(second.options, secondOptions, 'split editor labels also remain visible');
+    assert.equal(first.updates, firstUpdates, 'edits do not clear decorations before parsing');
+    assert.equal(second.updates, secondUpdates);
     const typeCount = types.length;
     await new Promise(resolve => setTimeout(resolve, 25));
     assert.equal(reads, 3, 'burst of edits parses once');
+    assert.equal(first.updates, firstUpdates + 1, 'replace labels once after debounce');
+    assert.equal(second.updates, secondUpdates + 1);
     assert.equal(types.length, typeCount, 'edits reuse decoration types');
     assert.equal(first.options[0].renderOptions.after.contentText, '.b');
     assert.equal(second.options[0].renderOptions.after.contentText, '.b');

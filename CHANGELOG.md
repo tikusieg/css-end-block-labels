@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- Keep labels visible while typing and replace them after the debounced parse to avoid flickering.
+
 ## 0.1.3
 
 - Prepare a new release to retry Marketplace publishing; extension behavior is unchanged.
