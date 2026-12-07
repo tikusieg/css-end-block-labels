@@ -8,3 +8,5 @@ build.mjs
 tsconfig.json
 .gitignore
 package-lock.json
+resources/icon-source.png
+resources/icon-prompt.txt

@@ -1,6 +1,34 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseLabels } from '../src/parser';
+import { ParseCache } from '../src/cache';
+
+test('local mode keeps nested selectors unexpanded', () => {
+  const source = '.a { &-inner { & + & {} } }';
+  const labels = parseLabels(source, 'scss', 'local');
+  assert.deepEqual(labels.map(b => b.resolved), ['& + &', '&-inner', '.a']);
+  assert.deepEqual(labels.map(b => b.local), labels.map(b => b.resolved));
+});
+
+test('cache reparses when selector mode changes without editing', () => {
+  const cache = new ParseCache();
+  let reads = 0;
+  const text = () => { reads++; return '.a { .b {} }'; };
+  assert.equal(cache.get('sample', 1, 'scss', text, 'local')[0].resolved, '.b');
+  cache.get('sample', 1, 'scss', text, 'local');
+  assert.equal(reads, 1);
+  assert.equal(cache.get('sample', 1, 'scss', text, 'resolved')[0].resolved, '.a .b');
+  assert.equal(cache.get('sample', 1, 'scss', text, 'local')[0].resolved, '.b');
+  assert.equal(reads, 3);
+});
+
+test('repeated nesting references remain bounded across levels', () => {
+  const source = '.a {' + '& & {'.repeat(20) + '}'.repeat(21);
+  const labels = parseLabels(source, 'scss');
+  assert.equal(labels.length, 21);
+  assert.ok(labels.every(b => b.resolved.length <= 4096));
+  assert.ok(labels.some(b => b.resolved === '& &'));
+});
 
 for (const language of ['css', 'scss', 'less']) {
   test(`${language}: basic nesting, at-rule, and brace positions`, () => {

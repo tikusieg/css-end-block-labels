@@ -25,7 +25,7 @@ export function activate(context: vscode.ExtensionContext): void {
       decorations.set(editor, decoration);
     }
     const version = document.version;
-    const blocks = cache.get(document.uri.toString(), version, document.languageId, () => document.getText());
+    const blocks = cache.get(document.uri.toString(), version, document.languageId, () => document.getText(), config.selectorMode);
     if (document.version === version && decoration) editor.setDecorations(decoration.type, decorationOptions(document, blocks, config));
   }
   function updateVisible(): void {

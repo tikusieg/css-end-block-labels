@@ -1,10 +1,13 @@
 import selectorParser from 'postcss-selector-parser';
 
 const MAX_COMBINATIONS = 256;
+const MAX_RESOLVED_LENGTH = 4096;
 export function splitSelectors(value: string): string[] {
   return selectorParser().astSync(value).nodes.map(node => node.toString().trim());
 }
 export function resolveSelector(local: string, parent: string | undefined, language: string): string {
+  // Bound inputs before parsing and expansion; oversized selectors remain local.
+  if (local.length > MAX_RESOLVED_LENGTH || (parent?.length ?? 0) > MAX_RESOLVED_LENGTH) return local;
   // Runtime interpolation and Less variables cannot be resolved without compiling.
   if (/[#@]\{|\$[\w-]|@[\w-]/.test(local + (parent ?? ''))) return local;
   try {
@@ -25,10 +28,16 @@ export function resolveSelector(local: string, parent: string | undefined, langu
     const result: string[] = [];
     // CSS nesting represents a selector list as :is(), preserving its specificity.
     const contexts = language === 'css' && parents.length > 1 ? [`:is(${parents.join(', ')})`] : parents;
+    const maxContextLength = Math.max(...contexts.map(context => context.length));
+    let estimatedLength = 0;
     for (const child of children) {
       const ast = selectorParser().astSync(child);
       let count = 0;
       ast.walkNesting(() => { count++; });
+      // Use a conservative upper bound before cloning ASTs, including list separators.
+      const combinations = count ? contexts.length ** count : contexts.length;
+      estimatedLength += combinations * (child.length + Math.max(1, count) * (maxContextLength + 1) + 2);
+      if (estimatedLength > MAX_RESOLVED_LENGTH) return local;
       if (!count) {
         for (const context of contexts) result.push(`${context} ${child}`);
         continue;

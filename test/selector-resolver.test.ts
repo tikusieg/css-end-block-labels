@@ -1,6 +1,20 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { resolveSelector } from '../src/parser/selector-resolver';
+test('expansion length is bounded even with a single parent', () => {
+  const parent = '.' + 'a'.repeat(2100);
+  assert.equal(resolveSelector('& + &', parent, 'scss'), '& + &');
+});
+test('aggregate selector list length is bounded', () => {
+  const parent = '.' + 'a'.repeat(100);
+  const local = Array.from({length: 50}, (_, i) => `.child${i}`).join(', ');
+  assert.equal(resolveSelector(local, parent, 'scss'), local);
+});
+test('oversized inputs fall back to the local selector', () => {
+  assert.equal(resolveSelector('&', '.' + 'a'.repeat(5000), 'scss'), '&');
+  const local = '.' + 'a'.repeat(5000);
+  assert.equal(resolveSelector(local, '.parent', 'scss'), local);
+});
 for (const [local, parent, expected] of [
   ['&-inner', '.about', '.about-inner'],
   ['&:hover', '.button', '.button:hover'],

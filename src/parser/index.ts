@@ -26,7 +26,7 @@ function openingOffset(text: string, from: number, limit: number): number {
   }
   return -1;
 }
-export function parseLabels(text: string, language: string): BlockLabel[] {
+export function parseLabels(text: string, language: string, selectorMode: 'local' | 'resolved' = 'resolved'): BlockLabel[] {
   let root: Root;
   try { root = parseRoot(text, language); }
   catch (error) {
@@ -58,7 +58,7 @@ export function parseLabels(text: string, language: string): BlockLabel[] {
       const atRule = node.type === 'atrule';
       const local = atRule ? `@${node.name}${node.params ? ` ${node.params}` : ''}` : node.selector;
       const isKeyframes = atRule && /^(?:-\w+-)?keyframes$/i.test(node.name);
-      const resolved = atRule || keyframes ? local : resolveSelector(local, parent, language);
+      const resolved = selectorMode === 'local' || atRule || keyframes ? local : resolveSelector(local, parent, language);
       const start = node.source?.start;
       const end = node.source?.end;
       // PostCSS's end offset is exclusive; synthesized/unclosed ends must not decorate text.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.6
+
+- Skip parent selector expansion in local mode to reduce memory use.
+- Bound resolved selector expansion to 4,096 characters and fall back to local selectors when the estimated size exceeds the limit.
+- Refresh the parse cache when switching selector modes.
+
 ## 0.1.5
 
 - Increase the default edit debounce from 150ms to 500ms, following HTML End Tag Labels.
